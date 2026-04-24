@@ -35,7 +35,7 @@ const DeleteInvoiceModal = ({ invoiceID }: { invoiceID: string }) => {
           Confirm Deletion
         </DialogTitle>
         <DialogDescription className='text-primary-foreground! text-body font-medium'>
-          {`Are you sure you want to delete invoice ${invoiceID}? This action cannot be
+          {`Are you sure you want to delete invoice #${invoiceID}? This action cannot be
           undone.`}
         </DialogDescription>
 

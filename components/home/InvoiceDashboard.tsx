@@ -25,7 +25,7 @@ const InvoiceDashboard = () => {
   );
 
   return (
-    <Container className='w-182.5 min-h-screen p-0 flex flex-col justify-center'>
+    <Container className='w-[90%] lg:w-182.5 min-h-screen p-0 flex flex-col justify-center'>
       <InvoiceAction
         activeFilters={activeFilters}
         filteredInvoices={filteredInvoices}

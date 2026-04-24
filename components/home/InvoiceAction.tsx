@@ -44,13 +44,13 @@ const InvoiceAction = ({
 
   const renderButton = () => {
     return (
-      <Button className='h-12 w-37.5 rounded-full bg-primary hover:bg-primary-hover px-2 py-2 cursor-pointer'>
+      <Button className='h-12 md:w-37.5 rounded-full bg-primary hover:bg-primary-hover px-2 py-2 cursor-pointer'>
         <div className='flex items-center gap-2'>
           <span className='flex h-8 w-8 items-center justify-center rounded-full bg-white font-extrabold'>
             <Plus strokeWidth={4} className='text-primary h-4 w-4' />
           </span>
           <span className='text-white font-bold text-heading-s mr-2'>
-            New Invoice
+            New <span className='hidden md:inline-block'>Invoice</span>
           </span>
         </div>
       </Button>
@@ -60,16 +60,21 @@ const InvoiceAction = ({
   const totalInvoices = filteredInvoices.length;
 
   return (
-    <section className='flex justify-between mt-19.25'>
+    <section className='flex justify-between my-8 md:my-19.25'>
       <div>
         <h2 className='font-spartan text-heading-l tracking-heading-l font-bold'>
           Invoices
         </h2>
-        <p className='text-primary-foreground text-heading-s'>
+        {/* Mobile */}
+        <p className='text-primary-foreground text-heading-s md:hidden -mt-2'>
+          {`${totalInvoices} ${totalInvoices > 1 ? 'invoices' : 'invoice'}`}
+        </p>
+        {/* Tablet & Desktop */}
+        <p className='text-primary-foreground text-heading-s hidden md:block'>
           {`There are ${totalInvoices} total ${totalInvoices > 1 ? 'invoices' : 'invoice'}`}
         </p>
       </div>
-      <div className='flex items-center gap-10'>
+      <div className='flex items-center gap-4 md:gap-10'>
         <InvoiceFilter
           activeFilters={activeFilters}
           onFilterChange={onFilterChange}

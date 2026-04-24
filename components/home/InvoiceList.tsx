@@ -8,7 +8,7 @@ interface InvoiceListProps {
 
 const InvoiceList = ({ filteredInvoices }: InvoiceListProps) => {
   return (
-    <section className='w-full mt-16'>
+    <section className='w-full'>
       {filteredInvoices.map((filteredInvoice, i) => (
         <InvoiceCard key={i} invoice={filteredInvoice} />
       ))}

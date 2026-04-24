@@ -25,7 +25,7 @@ const InvoiceCard = ({ invoice }: { invoice: Invoice }) => {
         </span>
 
         {/* Total */}
-        <span className='text-[18px] font-bold mt-2 md:mt-0 md:order-4'>
+        <span className='text-[18px] font-bold mt-2 md:mt-0 order-4'>
           £{' '}
           {invoice.total.toLocaleString(undefined, {
             minimumFractionDigits: 2,
@@ -33,7 +33,7 @@ const InvoiceCard = ({ invoice }: { invoice: Invoice }) => {
         </span>
 
         {/* Status & Arrow */}
-        <div className='flex items-center gap-4 justify-self-end mt-2.5 md:mt-0 md:order-5'>
+        <div className='row-span-2 flex items-center gap-4 align-center justify-self-end self-center md:row-span-1 md:mt-0 md:order-5'>
           <StatusBadge status={invoice.status} />
           <ChevronRight
             strokeWidth={4}

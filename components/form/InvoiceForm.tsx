@@ -103,14 +103,33 @@ const InvoiceForm = ({
 
   const boundAction = action.bind(null, payload);
 
+  useEffect(() => {
+    // Use 'overflow-hidden' directly as a class
+    if (open) {
+      document.body.classList.add('overflow-hidden');
+    } else {
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    return () => document.body.classList.remove('overflow-hidden');
+  }, [open]);
+
   return (
-    <Sheet open={open} onOpenChange={openOnChange}>
+    <Sheet modal={false} open={open} onOpenChange={openOnChange}>
       <SheetTrigger asChild>{trigger}</SheetTrigger>
+
+      {open && (
+        <div
+          className='fixed inset-0 bg-black/50 z-40 ml-25.75 touch-none pointer-events-auto'
+          onClick={() => openOnChange(false)}
+        />
+      )}
+
       <SheetContent
         side='left'
         onPointerDownOutside={(e) => e.preventDefault()}
         onInteractOutside={(e) => e.preventDefault()}
-        className='w-full max-w-154! sm:max-w-154! md:max-w-154! left-25.75! bg-[#FFFFFF] dark:bg-[#141625] data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh] rounded-r-[20px] px-10 py-6'
+        className='w-full max-w-154! sm:max-w-154! md:max-w-154! top-20! lg:left-25.75! bg-[#FFFFFF] dark:bg-[#141625] data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh] rounded-r-[20px] px-10 py-6'
       >
         <SheetHeader>
           <SheetTitle className='font-bold text-heading-m'>{title}</SheetTitle>
