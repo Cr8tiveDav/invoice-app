@@ -1,5 +1,6 @@
 'use client';
 
+import { defaultInvoices } from '@/lib/data';
 import { Invoice } from '@/lib/types';
 import { createContext, useContext, useEffect, useState } from 'react';
 
@@ -23,9 +24,9 @@ export const InvoiceProvider = ({
   const [invoices, setInvoices] = useState<Invoice[]>(() => {
     if (typeof window !== 'undefined') {
       const savedInvoices = localStorage.getItem('invoices');
-      return savedInvoices ? JSON.parse(savedInvoices) : [];
+      return savedInvoices ? JSON.parse(savedInvoices) : defaultInvoices;
     }
-    return [];
+    return defaultInvoices;
   });
 
   // Save new invoice to localStorage
