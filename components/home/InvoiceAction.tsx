@@ -60,7 +60,7 @@ const InvoiceAction = ({
   const totalInvoices = filteredInvoices.length;
 
   return (
-    <section className='flex justify-between my-8 md:my-19.25'>
+    <section className='flex justify-between mb-8 md:mb-19.25'>
       <div>
         <h2 className='font-spartan text-heading-l tracking-heading-l font-bold'>
           Invoices
@@ -93,7 +93,7 @@ const InvoiceAction = ({
         >
           <Button
             size='lg'
-            className='bg-primary text-white hover:bg-primary-hover font-bold h-12 p-6 rounded-full cursor-pointer'
+            className='bg-primary text-white hover:bg-primary-hover font-bold h-12 p-4 md:p-6 rounded-full cursor-pointer'
           >
             Save & Send
           </Button>

@@ -22,7 +22,7 @@ const Invoice = ({ id }: { id: string }) => {
 
   return (
     <>
-      <Container className='w-[90%] lg:w-182.5 min-h-screen mt-16 mb-8 p-0'>
+      <Container className='w-[90%] lg:w-182.5 min-h-screen mb-8 p-0'>
         <Button
           variant='ghost'
           onClick={() => router.back()}

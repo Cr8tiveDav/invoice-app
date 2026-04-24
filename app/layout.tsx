@@ -41,7 +41,9 @@ export default function RootLayout({
           <div className='flex flex-col lg:flex-row min-h-screen'>
             <Sidebar />
 
-            <main className='flex-1 h-screen overflow-auto'>{children}</main>
+            <main className='flex-1 h-screen pt-25.75 lg:pt-16.25 overflow-auto'>
+              {children}
+            </main>
           </div>
         </Providers>
       </body>

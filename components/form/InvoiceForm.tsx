@@ -12,6 +12,8 @@ import {
 import FormFields from './FormFields';
 import FormContainer from './FormContainer';
 import { ActionState, BindPayload, InvoiceItem } from '@/lib/types';
+import { ChevronLeft } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 interface InvoiceFormProps {
   title: string;
@@ -44,6 +46,7 @@ const InvoiceForm = ({
   onDraft,
   cancelButtonText = 'Discard',
 }: InvoiceFormProps) => {
+  const router = useRouter();
   const [invoiceDate, setInvoiceDate] = useState<Date>(
     initialData?.invoiceDate ? new Date(initialData.invoiceDate) : new Date()
   );
@@ -129,9 +132,17 @@ const InvoiceForm = ({
         side='left'
         onPointerDownOutside={(e) => e.preventDefault()}
         onInteractOutside={(e) => e.preventDefault()}
-        className='w-full max-w-154! sm:max-w-154! md:max-w-154! top-20! lg:left-25.75! bg-[#FFFFFF] dark:bg-[#141625] data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh] rounded-r-[20px] px-10 py-6'
+        className='w-full! max-w-full! sm:max-w-154! md:max-w-154! top-18! md:top-20! lg:top-0! lg:left-25.75! h-[calc(100vh-72px)]! md:h-[calc(100vh-80px)]! lg:h-screen! bg-[#FFFFFF] dark:bg-[#141625] data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh] rounded-r-[20px] px-6 md:px-10 py-6'
       >
-        <SheetHeader>
+        <SheetHeader className='items-start'>
+          <Button
+            variant='ghost'
+            onClick={() => openOnChange(false)}
+            className='flex items-center gap-4 mb-6 md:hidden p-0'
+          >
+            <ChevronLeft strokeWidth={4} className='text-primary' />
+            <span className='text-heading-s font-bold'>Go back</span>
+          </Button>
           <SheetTitle className='font-bold text-heading-m'>{title}</SheetTitle>
         </SheetHeader>
 
@@ -142,7 +153,7 @@ const InvoiceForm = ({
         >
           {(state) => (
             <>
-              <div className='no-scrollbar overflow-y-auto px-4'>
+              <div className='no-scrollbar overflow-y-auto md:px-4'>
                 <FormFields
                   errors={state.errors}
                   items={items}
@@ -154,20 +165,20 @@ const InvoiceForm = ({
                   initialData={initialData}
                 />
               </div>
-              <SheetFooter className='flex flex-row items-center justify-between'>
+              <SheetFooter className=' w-full flex flex-row md:items-center justify-end p-0 md:p-4'>
                 <SheetClose asChild>
                   <Button
                     size='lg'
-                    className='bg-[#F9FAFE] dark:bg-[##373B53] text-[#7E88C3] font-bold h-12 p-6 rounded-full cursor-pointer'
+                    className='bg-[#F9FAFE] dark:bg-[##373B53] text-[#7E88C3] font-bold h-12 p-4 md:p-6 rounded-full cursor-pointer'
                   >
                     {cancelButtonText}
                   </Button>
                 </SheetClose>
-                <div className='flex gap-4'>
+                <div className='flex gap-3'>
                   {showDraftButton && (
                     <Button
                       size='lg'
-                      className='bg-[#373B53] dark:bg-[##373B53] hover:bg-[#0C0E16] dark:hover:bg-[#1E2139] text-primary-foreground font-bold h-12 p-6 rounded-full cursor-pointer'
+                      className='bg-[#373B53] dark:bg-[##373B53] hover:bg-[#0C0E16] dark:hover:bg-[#1E2139] text-primary-foreground font-bold h-12 p-4 md:p-6 rounded-full cursor-pointer'
                       formAction={(formData: FormData) =>
                         handleSaveAsDraft(formData)
                       }

@@ -43,7 +43,7 @@ import { Theme } from './Theme';
 
 const Sidebar = () => {
   return (
-    <aside className='flex w-full justify-between bg-sidebar z-50 lg:min-h-screen lg:w-25.75 lg:flex-col lg:rounded-r-[20px]'>
+    <aside className='fixed flex w-full justify-between bg-sidebar z-50 lg:min-h-screen lg:w-25.75 lg:flex-col lg:rounded-r-[20px]'>
       <Image
         src='/logo.png'
         alt='invoice app logo'
