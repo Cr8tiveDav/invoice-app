@@ -21,13 +21,23 @@ export const InvoiceProvider = ({
   children: React.ReactNode;
 }) => {
   // Load from localStorage and store in a state variable
-  const [invoices, setInvoices] = useState<Invoice[]>(() => {
-    if (typeof window !== 'undefined') {
-      const savedInvoices = localStorage.getItem('invoices');
-      return savedInvoices ? JSON.parse(savedInvoices) : defaultInvoices;
+  const [invoices, setInvoices] = useState<Invoice[]>(defaultInvoices);
+
+  useEffect(() => {
+    const savedInvoices = localStorage.getItem('invoices');
+
+    if (savedInvoices) {
+      const localData: Invoice[] = JSON.parse(savedInvoices);
+      setInvoices((prev) => {
+        const existingIds = new Set(prev.map((invoice) => invoice.id));
+        // Filter redundant invoice from default invoices
+        const uniqueInvoice = localData.filter(
+          (invoice) => !existingIds.has(invoice.id)
+        );
+        return [...invoices, ...uniqueInvoice];
+      });
     }
-    return defaultInvoices;
-  });
+  }, []);
 
   // Save new invoice to localStorage
   useEffect(() => {
